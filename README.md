@@ -1,8 +1,8 @@
 # TH02 — Ứng dụng danh sách khóa học sử dụng REST API
 
-## 1. Mô tả ứng dụng
+## 1. Giới thiệu
 
-Ứng dụng sử dụng REST API để lấy dữ liệu bài viết mẫu từ máy chủ JSONPlaceholder. Sau khi nhận dữ liệu, ứng dụng hiển thị danh sách trên giao diện điện thoại.
+Tên bài thực hành: TH02 – Ứng dụng danh sách khóa học sử dụng REST API.
 
 Người dùng có thể nhập từ khóa để tìm kiếm theo tiêu đề hoặc nội dung bài viết. Ngoài ra, ứng dụng còn hỗ trợ tải lại dữ liệu và thông báo khi xảy ra lỗi kết nối.
 
@@ -29,29 +29,7 @@ Dữ liệu nhận được gồm các trường:
 - `title`: Tiêu đề bài viết.
 - `body`: Nội dung bài viết.
 
-## 4. Các chức năng chính
-
-**4.1. Lấy dữ liệu từ API**
-
-Sử dụng `fetch()` kết hợp `async/await` để gửi yêu cầu đến máy chủ và nhận dữ liệu JSON.
-
-**4.2. Hiển thị dữ liệu**
-
-Sử dụng `FlatList` để hiển thị danh sách bài viết trên màn hình.
-
-**4.3. Tìm kiếm**
-
-Sử dụng `TextInput` để nhận từ khóa và `filter()` để lọc dữ liệu theo tiêu đề hoặc nội dung.
-
-**4.4. Trạng thái tải dữ liệu**
-
-Sử dụng `ActivityIndicator` để thông báo cho người dùng khi ứng dụng đang tải dữ liệu.
-
-**4.5. Xử lý lỗi và tải lại**
-
-Ứng dụng hiển thị thông báo khi không thể kết nối đến API và cung cấp nút để người dùng thử tải lại dữ liệu.
-
-## 5. Hướng dẫn cài đặt và chạy
+## 4. Hướng dẫn cài đặt và chạy
 
 Bước 1: Mở thư mục dự án bằng Visual Studio Code.
 
@@ -64,12 +42,12 @@ npm install
 Bước 3: Khởi động ứng dụng:
 
 ```bash
-npx expo start --tunnel
+npx expo start
 ```
 
 Bước 4: Mở Expo Go trên điện thoại và quét mã QR để chạy ứng dụng.
 
-## 6. Kết quả thực hiện
+## 5. Kết quả thực hiện
 
 Ứng dụng đã được xây dựng với các chức năng:
 - Kết nối và lấy dữ liệu từ REST API.
@@ -78,6 +56,21 @@ Bước 4: Mở Expo Go trên điện thoại và quét mã QR để chạy ứn
 - Tải lại dữ liệu.
 - Thông báo lỗi khi kết nối thất bại.
 
-## 7. Giao diện ứng dụng
+## 6. Ghi chú thực hành với PLAI
 
-Các hình ảnh nằm trong thư mục screenshots.
+Trong quá trình thực hiện bài thực hành, em gặp khó khăn khi kết nối ứng dụng React Native với API và xử lý dữ liệu trả về.
+
+Sau khi hỏi PLAI và nhận được gợi ý, em đã tìm hiểu cách gửi yêu cầu API, xử lý dữ liệu JSON và cập nhật dữ liệu lên giao diện ứng dụng.
+
+Qua bài thực hành, em hiểu rõ hơn cách sử dụng React Native, Expo và API để xây dựng ứng dụng có khả năng trao đổi dữ liệu với máy chủ.
+
+## 7. Hình ảnh minh họa
+
+Các ảnh chụp màn hình ứng dụng được lưu trong thư mục `screenshots/`.
+
+| Hình ảnh | Nội dung |
+|---|---|
+| `01-home.jpg` | Màn hình chính |
+| `02-add-task.jpg` | Trạng thái tải dữ liệu |
+| `03-edit-task.jpg` | Màn hình hiển thị dữ liệu API |
+| `04-completed-task.jpg` | Màn hình thông báo lỗi |
