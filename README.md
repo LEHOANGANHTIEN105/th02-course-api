@@ -64,7 +64,7 @@ npm install
 Bước 3: Khởi động ứng dụng:
 
 ```bash
-npx expo start
+npx expo start --tunnel
 ```
 
 Bước 4: Mở Expo Go trên điện thoại và quét mã QR để chạy ứng dụng.
