@@ -1,83 +1,101 @@
 # TH02 — Ứng dụng danh sách khóa học sử dụng REST API
 
-## 1. Mô tả ứng dụng
+## 1. Công nghệ sử dụng
 
-Ứng dụng sử dụng REST API để lấy dữ liệu bài viết mẫu từ máy chủ JSONPlaceholder. Sau khi nhận dữ liệu, ứng dụng hiển thị danh sách trên giao diện điện thoại.
+- React Native
+- Expo
+- JavaScript
+- React Hooks (`useState`, `useEffect`)
+- Fetch API
+- FlatList
 
-Người dùng có thể nhập từ khóa để tìm kiếm theo tiêu đề hoặc nội dung bài viết. Ngoài ra, ứng dụng còn hỗ trợ tải lại dữ liệu và thông báo khi xảy ra lỗi kết nối.
+## 3. API sử dụng
 
-## 2. Công nghệ và thư viện
-
-- React Native: Xây dựng giao diện ứng dụng.
-- Expo: Chạy và kiểm tra ứng dụng trên thiết bị di động.
-- JavaScript: Xử lý dữ liệu và chức năng.
-- Fetch API: Gửi yêu cầu lấy dữ liệu từ máy chủ.
-- useState: Quản lý trạng thái ứng dụng.
-- useEffect: Tự động tải dữ liệu khi mở ứng dụng.
-- FlatList: Hiển thị danh sách dữ liệu.
-- TextInput: Nhập từ khóa tìm kiếm.
-- ActivityIndicator: Hiển thị trạng thái tải dữ liệu.
-
-## 3. Nguồn dữ liệu
-
-API được sử dụng:
+Ứng dụng lấy dữ liệu từ API:
 
 https://jsonplaceholder.typicode.com/posts
 
-Dữ liệu nhận được gồm các trường:
+API trả về danh sách dữ liệu mẫu gồm các trường:
+
 - `id`: Mã bài viết.
-- `title`: Tiêu đề bài viết.
-- `body`: Nội dung bài viết.
+- `title`: Tiêu đề.
+- `body`: Nội dung.
 
-## 4. Các chức năng chính
+**Lưu ý:** API JSONPlaceholder cung cấp dữ liệu bài viết mẫu, được sử dụng để minh họa chức năng hiển thị danh sách khóa học.
 
-**4.1. Lấy dữ liệu từ API**
+## 4. Chức năng chính
 
-Sử dụng `fetch()` kết hợp `async/await` để gửi yêu cầu đến máy chủ và nhận dữ liệu JSON.
+- **Tải dữ liệu:** Sử dụng `fetch()` kết hợp `async/await` để lấy dữ liệu từ API.
+- **Hiển thị danh sách:** Sử dụng `FlatList` để hiển thị dữ liệu.
+- **Tìm kiếm:** Tìm kiếm theo tiêu đề và nội dung.
+- **Trạng thái tải:** Sử dụng `ActivityIndicator` khi đang tải dữ liệu.
+- **Xử lý lỗi:** Hiển thị thông báo khi không thể tải dữ liệu.
+- **Tải lại dữ liệu:** Cho phép người dùng thử tải dữ liệu lại khi cần.
+- **Component tái sử dụng:** Tách giao diện từng mục dữ liệu thành component `CourseCard`.
+- **Giao diện Dark Mode:** Sử dụng tông màu tối để tạo giao diện hiện đại, dễ nhìn.
 
-**4.2. Hiển thị dữ liệu**
+## 5. Cấu trúc thư mục
 
-Sử dụng `FlatList` để hiển thị danh sách bài viết trên màn hình.
+```text
+th02-course-api/
+├── App.js
+├── index.js
+├── app.json
+├── package.json
+├── README.md
+└── src/
+    ├── api/
+    │   └── coursesApi.js
+    └── components/
+        └── CourseCard.js
+```
 
-**4.3. Tìm kiếm**
+### Mô tả các file
 
-Sử dụng `TextInput` để nhận từ khóa và `filter()` để lọc dữ liệu theo tiêu đề hoặc nội dung.
+| File | Chức năng |
+|---|---|
+| `App.js` | Màn hình chính, quản lý trạng thái và hiển thị danh sách |
+| `index.js` | Khởi chạy ứng dụng Expo |
+| `coursesApi.js` | Gọi API và lấy dữ liệu |
+| `CourseCard.js` | Component hiển thị từng mục dữ liệu |
+| `app.json` | Cấu hình ứng dụng Expo |
+| `package.json` | Quản lý thông tin và thư viện của dự án |
 
-**4.4. Trạng thái tải dữ liệu**
+## 6. Cài đặt và chạy ứng dụng
 
-Sử dụng `ActivityIndicator` để thông báo cho người dùng khi ứng dụng đang tải dữ liệu.
+### Bước 1: Cài đặt thư viện
 
-**4.5. Xử lý lỗi và tải lại**
-
-Ứng dụng hiển thị thông báo khi không thể kết nối đến API và cung cấp nút để người dùng thử tải lại dữ liệu.
-
-## 5. Hướng dẫn cài đặt và chạy
-
-Bước 1: Mở thư mục dự án bằng Visual Studio Code.
-
-Bước 2: Mở Terminal và cài đặt các thư viện:
+Mở Terminal tại thư mục dự án và chạy:
 
 ```bash
 npm install
 ```
 
-Bước 3: Khởi động ứng dụng:
+### Bước 2: Khởi động ứng dụng
 
 ```bash
 npx expo start
 ```
 
-Bước 4: Mở Expo Go trên điện thoại và quét mã QR để chạy ứng dụng.
+### Bước 3: Mở ứng dụng
 
-## 6. Kết quả thực hiện
+- Cài đặt Expo Go trên điện thoại.
+- Đảm bảo điện thoại và máy tính kết nối cùng mạng Wi-Fi.
+- Quét mã QR hiển thị trong Terminal hoặc trình duyệt bằng Expo Go.
 
-Ứng dụng đã được xây dựng với các chức năng:
-- Kết nối và lấy dữ liệu từ REST API.
-- Hiển thị danh sách bài viết.
+## 7. Kết quả thực hiện
+
+Ứng dụng có thể:
+
+- Lấy dữ liệu từ API JSONPlaceholder.
+- Hiển thị danh sách dữ liệu trên giao diện.
 - Tìm kiếm theo tiêu đề và nội dung.
-- Tải lại dữ liệu.
-- Thông báo lỗi khi kết nối thất bại.
+- Hiển thị trạng thái đang tải.
+- Thông báo lỗi khi tải dữ liệu thất bại.
+- Cho phép tải lại dữ liệu.
 
-## 7. Giao diện ứng dụng
+## 8. Kết luận
 
-Các hình ảnh nằm trong thư mục screenshots.
+Qua bài thực hành TH02, em đã làm quen với cách gọi API trong React Native bằng Fetch API, sử dụng `async/await`, quản lý trạng thái bằng React Hooks và hiển thị danh sách dữ liệu bằng FlatList.
+
+Bên cạnh đó, em cũng thực hành cách chia nhỏ component, xử lý trạng thái tải dữ liệu, thông báo lỗi và xây dựng giao diện ứng dụng.
