@@ -77,3 +77,7 @@ Bước 4: Mở Expo Go trên điện thoại và quét mã QR để chạy ứn
 - Tìm kiếm theo tiêu đề và nội dung.
 - Tải lại dữ liệu.
 - Thông báo lỗi khi kết nối thất bại.
+
+## 7. Giao diện ứng dụng
+
+Các hình ảnh nằm trong thư mục screenshots.
