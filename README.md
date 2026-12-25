@@ -6,7 +6,7 @@ Tên bài thực hành: TH02 – Ứng dụng danh sách khóa học sử dụng
 
 Người dùng có thể nhập từ khóa để tìm kiếm theo tiêu đề hoặc nội dung bài viết. Ngoài ra, ứng dụng còn hỗ trợ tải lại dữ liệu và thông báo khi xảy ra lỗi kết nối.
 
-## 2. Công nghệ và thư viện
+## 2. Công nghệ và dữ liệu
 
 - React Native: Xây dựng giao diện ứng dụng.
 - Expo: Chạy và kiểm tra ứng dụng trên thiết bị di động.
